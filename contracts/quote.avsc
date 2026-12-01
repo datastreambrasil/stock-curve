@@ -23,6 +23,12 @@
       "name": "tradedAt",
       "type": { "type": "long", "logicalType": "timestamp-micros" },
       "doc": "Instante da negociacao, em UTC. Com o ticker, forma a chave de deduplicacao do consumidor."
+    },
+    {
+      "name": "currency",
+      "type": ["null","string"],
+      "default": null,
+      "doc": "O default e o que torna esta mudanca aditiva: o dado gravado pela v1 nao tem este campo, e o leitor v2 o preenche na resolucao."
     }
   ]
 }

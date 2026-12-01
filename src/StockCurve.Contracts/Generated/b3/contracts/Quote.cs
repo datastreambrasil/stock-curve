@@ -19,7 +19,7 @@ namespace b3.contracts
 	[global::System.CodeDom.Compiler.GeneratedCodeAttribute("avrogen", "1.12.2+8fa2067f70e3012cb3fd9a8839cd97e8c7cc1772")]
 	public partial class Quote : global::Avro.Specific.ISpecificRecord
 	{
-		public static global::Avro.Schema _SCHEMA = global::Avro.Schema.Parse(@"{""type"":""record"",""name"":""Quote"",""doc"":""Uma cotacao negociada na B3. A chave da mensagem no Kafka e o ticker."",""namespace"":""b3.contracts"",""fields"":[{""name"":""ticker"",""doc"":""Codigo do papel na B3 (PETR4, VALE3, ...). Tambem e a chave da mensagem."",""type"":""string""},{""name"":""price"",""doc"":""Preco negociado, em reais. Logical type decimal: dinheiro nao e double."",""type"":{""type"":""bytes"",""logicalType"":""decimal"",""precision"":18,""scale"":2}},{""name"":""volume"",""doc"":""Quantidade de papeis negociados."",""type"":""int""},{""name"":""tradedAt"",""doc"":""Instante da negociacao, em UTC. Com o ticker, forma a chave de deduplicacao do consumidor."",""type"":{""type"":""long"",""logicalType"":""timestamp-micros""}}]}");
+		public static global::Avro.Schema _SCHEMA = global::Avro.Schema.Parse(@"{""type"":""record"",""name"":""Quote"",""doc"":""Uma cotacao negociada na B3. A chave da mensagem no Kafka e o ticker."",""namespace"":""b3.contracts"",""fields"":[{""name"":""ticker"",""doc"":""Codigo do papel na B3 (PETR4, VALE3, ...). Tambem e a chave da mensagem."",""type"":""string""},{""name"":""price"",""doc"":""Preco negociado, em reais. Logical type decimal: dinheiro nao e double."",""type"":{""type"":""bytes"",""logicalType"":""decimal"",""precision"":18,""scale"":2}},{""name"":""volume"",""doc"":""Quantidade de papeis negociados."",""type"":""int""},{""name"":""tradedAt"",""doc"":""Instante da negociacao, em UTC. Com o ticker, forma a chave de deduplicacao do consumidor."",""type"":{""type"":""long"",""logicalType"":""timestamp-micros""}},{""name"":""currency"",""doc"":""O default e o que torna esta mudanca aditiva: o dado gravado pela v1 nao tem este campo, e o leitor v2 o preenche na resolucao."",""default"":null,""type"":[""null"",""string""]}]}");
 		/// <summary>
 		/// Codigo do papel na B3 (PETR4, VALE3, ...). Tambem e a chave da mensagem.
 		/// </summary>
@@ -36,6 +36,10 @@ namespace b3.contracts
 		/// Instante da negociacao, em UTC. Com o ticker, forma a chave de deduplicacao do consumidor.
 		/// </summary>
 		private System.DateTime _tradedAt;
+		/// <summary>
+		/// O default e o que torna esta mudanca aditiva: o dado gravado pela v1 nao tem este campo, e o leitor v2 o preenche na resolucao.
+		/// </summary>
+		private string _currency;
 		public virtual global::Avro.Schema Schema
 		{
 			get
@@ -99,6 +103,20 @@ namespace b3.contracts
 				this._tradedAt = value;
 			}
 		}
+		/// <summary>
+		/// O default e o que torna esta mudanca aditiva: o dado gravado pela v1 nao tem este campo, e o leitor v2 o preenche na resolucao.
+		/// </summary>
+		public string currency
+		{
+			get
+			{
+				return this._currency;
+			}
+			set
+			{
+				this._currency = value;
+			}
+		}
 		public virtual object Get(int fieldPos)
 		{
 			switch (fieldPos)
@@ -107,6 +125,7 @@ namespace b3.contracts
 			case 1: return this.price;
 			case 2: return this.volume;
 			case 3: return this.tradedAt;
+			case 4: return this.currency;
 			default: throw new global::Avro.AvroRuntimeException("Bad index " + fieldPos + " in Get()");
 			};
 		}
@@ -118,6 +137,7 @@ namespace b3.contracts
 			case 1: this.price = (Avro.AvroDecimal)fieldValue; break;
 			case 2: this.volume = (System.Int32)fieldValue; break;
 			case 3: this.tradedAt = (System.DateTime)fieldValue; break;
+			case 4: this.currency = (System.String)fieldValue; break;
 			default: throw new global::Avro.AvroRuntimeException("Bad index " + fieldPos + " in Put()");
 			};
 		}

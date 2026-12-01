@@ -113,6 +113,8 @@ public class QuoteProducer : IDisposable
 
         // timestamp-micros: o Avro guarda microssegundos desde a epoch, em UTC.
         tradedAt = quote.TradedAt.UtcDateTime,
+
+        currency = "BRL",
     };
 
     // Publica bytes crus, sem passar pelo serializer. Serve para o
