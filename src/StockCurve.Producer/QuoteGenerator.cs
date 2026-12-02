@@ -20,6 +20,8 @@ public static class QuoteGenerator
     // O último instante já emitido para cada papel. Ver TradedAtUnico abaixo.
     private static readonly Dictionary<string, DateTimeOffset> LastTradedAt = [];
 
+    private static readonly string[] Brokers = ["XP", "BTG", "Clear", "Rico", "Nuinvest"];
+
     private static readonly Lock Gate = new();
 
     public static string[] Tickers => [.. LastPrice.Keys];
@@ -55,8 +57,9 @@ public static class QuoteGenerator
         }
 
         var volume = Random.Shared.Next(100, 10_000);
+        var broker = Brokers[Random.Shared.Next(Brokers.Length)];
 
-        return new Quote(ticker, newPrice, volume, tradedAt);
+        return new Quote(ticker, newPrice, volume, tradedAt, broker);
     }
 
     // Garante que (ticker, tradedAt) seja mesmo único.

@@ -115,6 +115,7 @@ public class QuoteProducer : IDisposable
         tradedAt = quote.TradedAt.UtcDateTime,
 
         currency = "BRL",
+        broker = quote.Broker,
     };
 
     // Publica bytes crus, sem passar pelo serializer. Serve para o

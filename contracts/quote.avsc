@@ -29,6 +29,12 @@
       "type": ["null","string"],
       "default": null,
       "doc": "O default e o que torna esta mudanca aditiva: o dado gravado pela v1 nao tem este campo, e o leitor v2 o preenche na resolucao."
+    },
+    {
+      "name": "broker",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Corretora que executou o negocio. Nulavel: cotacoes publicadas antes desta versao nao tem o campo."
     }
   ]
 }

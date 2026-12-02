@@ -4,7 +4,7 @@ namespace StockCurve.Consumer;
 
 // Um ponto da curva de preço, já com a origem no log (partição/offset) para dar
 // para conferir na tela de onde cada ponto veio.
-public record QuotePoint(decimal Price, int Volume, DateTimeOffset TradedAt, int Partition, long Offset);
+public record QuotePoint(decimal Price, int Volume, DateTimeOffset TradedAt, int Partition, long Offset, string? Broker);
 
 public record TickerSummary(
     string Ticker,
@@ -34,7 +34,7 @@ public class QuoteStore(int historySize)
     public bool Apply(Quote quote, int partition, long offset)
     {
         var series = _series.GetOrAdd(quote.Ticker, _ => new Series(historySize));
-        var point = new QuotePoint(quote.Price, quote.Volume, quote.TradedAt, partition, offset);
+        var point = new QuotePoint(quote.Price, quote.Volume, quote.TradedAt, partition, offset, quote.Broker);
 
         return series.Append(point);
     }

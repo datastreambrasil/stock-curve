@@ -34,7 +34,7 @@ function mostrarPapeis(papeis: TickerSummary[]): void {
 
 function mostrarNumeros(resumo: TickerSummary | undefined, pontos: QuotePoint[]): void {
   if (!resumo || pontos.length === 0) {
-    for (const id of ['price', 'high', 'low']) elemento(id).textContent = '—'
+    for (const id of ['price', 'high', 'low', 'broker']) elemento(id).textContent = '—'
     for (const id of ['change', 'high-at', 'low-at', 'open']) elemento(id).textContent = ''
     elemento('points').textContent = '0'
     return
@@ -58,6 +58,10 @@ function mostrarNumeros(resumo: TickerSummary | undefined, pontos: QuotePoint[])
 
   elemento('points').textContent = inteiro.format(resumo.points)
   elemento('open').textContent = `abertura R$ ${dinheiro.format(resumo.open)}`
+
+  // O ponto mais recente é o último da curva (ordem de chegada).
+  const ultimo = pontos[pontos.length - 1]
+  elemento('broker').textContent = ultimo.broker ?? '—'
 }
 
 async function atualizar(): Promise<void> {

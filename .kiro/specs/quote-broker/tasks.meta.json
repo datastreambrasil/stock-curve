@@ -1,0 +1,107 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Evoluir o contrato": [
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222865042
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222868795
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222944165
+      }
+    ],
+    "2. Registrar a versão nova e regerar o C#": [
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222865087
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222946623
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223010635
+      }
+    ],
+    "3. Publicar a corretora no produtor": [
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222865121
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223015516
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223053738
+      }
+    ],
+    "4. Levar a corretora até a API do consumidor": [
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222865171
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223057086
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223102363
+      }
+    ],
+    "5. Mostrar a corretora na tela": [
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222865203
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223104748
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223134592
+      }
+    ],
+    "6. Verificar ponta a ponta": [
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796222865236
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223137113
+      },
+      {
+        "executionId": "7ea9201e-4ad7-4a5f-8213-ce4c3348a832",
+        "chatSessionId": "sess_63907742-7fa6-4efe-adca-ce9a26111ec5",
+        "timestamp": 1796223188331
+      }
+    ]
+  }
+}

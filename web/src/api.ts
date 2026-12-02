@@ -7,6 +7,7 @@ export interface QuotePoint {
   tradedAt: string
   partition: number
   offset: number
+  broker: string | null
 }
 
 export interface TickerSummary {

@@ -174,7 +174,8 @@ public class QuoteConsumer(
             contrato.ticker,
             Precos.ParaDecimal(contrato.price),
             contrato.volume,
-            new DateTimeOffset(contrato.tradedAt, TimeSpan.Zero));
+            new DateTimeOffset(contrato.tradedAt, TimeSpan.Zero),
+            contrato.broker);
 
         // Apply devolve false quando esta cotação já estava na curva: é um
         // registro reprocessado depois de uma queda.

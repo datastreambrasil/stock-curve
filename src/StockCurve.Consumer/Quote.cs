@@ -6,4 +6,4 @@ namespace StockCurve.Consumer;
 //
 // Separar os dois não é cerimônia: o contrato tem AvroDecimal e DateTime porque
 // é assim que o Avro fala, e nada disso precisa vazar para o resto do serviço.
-public record Quote(string Ticker, decimal Price, int Volume, DateTimeOffset TradedAt);
+public record Quote(string Ticker, decimal Price, int Volume, DateTimeOffset TradedAt, string? Broker);
