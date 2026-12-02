@@ -450,3 +450,106 @@ make size      # bytes por mensagem
 Com Avro + compressão o `make size` fica bem abaixo do que o mesmo evento
 ocupava em JSON: o payload é posicional e não repete o nome dos campos em
 nenhuma mensagem.
+
+## Crise 4 — réplica atrasada e partição sem dono (módulo 4)
+
+Esta encenação precisa de **três brokers**, e o lab do stock-curve roda com um.
+Por isso ela vive num cluster separado, em `ops/docker-compose.yml`, que não
+publica porta nenhuma no host — tudo entra por `docker compose exec`, então ele
+não briga com o lab nem com mais nada da sua máquina.
+
+```bash
+make crise4-up        # sobe 3 brokers e cria os tópicos pedidos e cobranca
+make crise4-estado    # líder, réplicas e ISR dos dois tópicos
+```
+
+### 4a · o líder não é o preferido
+
+```bash
+make crise4a          # reinicia o broker 2: ele volta como seguidor
+make crise4a-fix      # kafka-leader-election.sh --election-type PREFERRED
+```
+
+O primeiro da lista `Replicas` é o líder preferido. Depois do restart, compare
+`Leader` com esse primeiro: a liderança ficou acumulada em quem assumiu. A
+eleição só move liderança — nenhum byte sai do lugar — e exige que o preferido
+esteja no ISR. O broker faz isso sozinho a cada 300s
+(`auto.leader.rebalance.enable` nasce `true`); o comando é para não esperar.
+
+### 4b · o broker caiu — esperar ou mexer?
+
+```bash
+make crise4b          # para o broker 3 e mostra as partições sub-replicadas
+```
+
+`Replicas` ainda lista o broker 3, `Isr` não: é a definição de sub-replicada.
+A pergunta antes de qualquer comando é se o broker volta.
+
+| O broker... | O que fazer |
+|---|---|
+| volta: restart, deploy, manutenção | **Nada.** Ele recupera do líder e volta ao ISR sozinho |
+| não volta, e há um substituto | Reatribuir as réplicas do morto para o broker novo, **mantendo RF 3** |
+| não volta, e não há substituto | Encolher para RF 2 — último recurso, e é aceitar menos durabilidade |
+
+**O caminho mais comum é o primeiro**, e ele não tem comando:
+
+```bash
+make crise4b-voltar   # sobe o broker 3 e acompanha o ISR se recompor sozinho
+```
+
+O que decide se dá para esperar é o `min.insync.replicas`. Medido neste lab, com
+RF 3 e `min.insync.replicas=2`:
+
+```
+1 broker fora    Isr: 2,1   acks=all escreve normalmente
+2 brokers fora   Isr: 1     NOT_ENOUGH_REPLICAS — o tópico vira somente-leitura
+```
+
+Ou seja: com um broker fora ninguém sente, mas você está a **uma** falha de
+parar a escrita. É esse o relógio.
+
+E uma diferença importante em relação a outros sistemas: **o Kafka não
+re-replica sozinho.** Ele nunca move a réplica do broker morto para um vivo. A
+partição fica sub-replicada até o broker voltar ou alguém reatribuir.
+
+#### Reatribuir, quando ele não volta
+
+```bash
+make crise4b-plano    # escreve o plano de reatribuição
+make crise4b-fix      # --execute e --verify
+```
+
+Eleição não resolve isto — não há para onde eleger, a réplica não existe mais.
+Só reatribuição move réplica de broker.
+
+Neste lab sobram 2 brokers, então o plano encolhe para RF 2 e o `--generate`
+recusa gerar sozinho: *"The target replication factor of 3 cannot be reached
+because only 2 broker(s) are registered"*. **Em produção o certo é subir o
+broker substituto primeiro** e escrever o plano apontando para ele, mantendo
+RF 3.
+
+Em produção, passe `--throttle`: a cópia é a partição inteira pela rede. E rode
+o `--verify`, que é quem **remove** o throttle no fim. O `--execute` imprime
+*"Save this to use as the --reassignment-json-file option during rollback"* —
+guarde essa saída, é o caminho de volta.
+
+### 4c · o botão vermelho
+
+```bash
+make crise4c          # 5 mensagens replicadas, 3 só no broker 2, e os dois caem
+make crise4c-fix      # kafka-leader-election.sh --election-type UNCLEAN
+```
+
+O `crise4c` deixa a partição com `Leader: none` e `Isr:` vazio — a eleição limpa
+nem tem candidato (`PreferredLeaderNotAvailableException`). O `crise4c-fix`
+promove o broker 3, que estava fora quando as três últimas mensagens foram
+escritas: **o fim da fila volta de 8 para 5, e não há recuperação.**
+
+`unclean.leader.election.enable` nasce `false` no broker e no tópico: sem isso a
+partição fica parada esperando, e isso é proposital. A prevenção é `acks=all`
+com `min.insync.replicas >= 2` — aí o produtor falha em vez de escrever no que
+vai sumir.
+
+```bash
+make crise4-down      # derruba o cluster e apaga os dados
+```
